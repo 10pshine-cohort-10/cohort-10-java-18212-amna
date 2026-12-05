@@ -63,7 +63,7 @@ public class AuthService {
 
     public AuthResponse login(LoginRequest request) {
 
-        String identifier = request.getIdentifier().trim();
+        String identifier = request.getIdentifier().trim().toLowerCase();
 
         User user = userRepository.findByEmail(identifier)
                 .or(() -> userRepository.findByPhone(identifier))
