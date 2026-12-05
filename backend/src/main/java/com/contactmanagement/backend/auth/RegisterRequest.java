@@ -13,6 +13,7 @@ public class RegisterRequest {
     private String fullName;
 
     @Email(message = "Please enter a valid email")
+    @Size(max = 150, message = "Email cannot exceed 150 characters")
     private String email;
 
     @Pattern(
