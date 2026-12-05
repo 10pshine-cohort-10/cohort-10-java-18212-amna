@@ -6,6 +6,7 @@ import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
+import jakarta.annotation.PostConstruct;
 import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
 import java.util.Date;
@@ -17,6 +18,11 @@ public class JwtService {
     private String secretKey;
 
     private static final long EXPIRATION_TIME = 86400000;
+
+    @PostConstruct
+    public void validateSecretKey() {
+        getSigningKey();
+    }
 
     private SecretKey getSigningKey() {
         return Keys.hmacShaKeyFor(
