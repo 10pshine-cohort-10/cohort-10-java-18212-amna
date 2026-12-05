@@ -17,10 +17,10 @@ public class RegisterRequest {
     private String email;
 
     @Pattern(
-        regexp = "^[0-9]{10,15}$",
-        message = "Phone number must contain 10 to 15 digits"
-    )
-    private String phone;
+    regexp = "^$|^[0-9]{10,15}$",
+    message = "Phone number must contain 10 to 15 digits"
+)
+private String phone;
 
     @NotBlank(message = "Password is required")
     @Size(min = 8, message = "Password must be at least 8 characters")
