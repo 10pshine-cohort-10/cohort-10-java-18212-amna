@@ -4,6 +4,8 @@ package com.contactmanagement.backend.user;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import static com.contactmanagement.backend.user.UserExceptions.*;
+
 @Service
 public class UserService {
 
@@ -23,16 +25,18 @@ public class UserService {
 
         User user = userRepository.findByEmail(identifier)
                 .or(() -> userRepository.findByPhone(identifier))
-                .orElseThrow(() -> new IllegalArgumentException("User not found"));
+                .orElseThrow(() ->
+                        new UserNotFoundException("User not found"));
 
         if (!passwordEncoder.matches(
                 request.getCurrentPassword(), user.getPassword())) {
-            throw new IllegalArgumentException("Current password is incorrect");
+            throw new IncorrectCurrentPasswordException(
+                    "Current password is incorrect");
         }
 
         if (passwordEncoder.matches(
                 request.getNewPassword(), user.getPassword())) {
-            throw new IllegalArgumentException(
+            throw new SamePasswordException(
                     "New password must be different from current password");
         }
 
