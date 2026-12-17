@@ -7,7 +7,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
+import com.contactmanagement.backend.user.UserExceptions.UserNotFoundException;
 @Service
 @Transactional
 public class ContactService {
@@ -92,7 +92,6 @@ public class ContactService {
     private User findUser(String identifier) {
         return userRepository.findByEmail(identifier)
                 .or(() -> userRepository.findByPhone(identifier))
-                .orElseThrow(() ->
-                        new IllegalArgumentException("User not found"));
+                .orElseThrow(() -> new UserNotFoundException("User not found"));
     }
 }
