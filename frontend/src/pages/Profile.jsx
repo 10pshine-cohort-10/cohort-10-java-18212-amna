@@ -55,6 +55,10 @@ function Profile() {
                         Retry
                     </button>
 
+                    <button type="button" onClick={() => navigate("/contacts")}>
+                        Contacts
+                    </button>
+
                     <button type="button" onClick={handleLogout}>
                         Logout
                     </button>
@@ -77,8 +81,15 @@ function Profile() {
                 )}
 
                 <Link to="/change-password" className="change-password-link">
-                Change Password
+                    Change Password
                 </Link>
+
+                <button
+                    type="button"
+                    onClick={() => navigate("/contacts")}
+                >
+                    Contacts
+                </button>
 
                 <button type="button" onClick={handleLogout}>
                     Logout

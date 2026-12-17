@@ -2,9 +2,11 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import contactService from "../services/contactService";
+import { useAuth } from "../context/useAuth";
 
 function Contacts() {
     const navigate = useNavigate();
+    const { logout } = useAuth();
 
     const [contacts, setContacts] = useState([]);
     const [keyword, setKeyword] = useState("");
@@ -13,6 +15,11 @@ function Contacts() {
     const [totalPages, setTotalPages] = useState(0);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+
+    const handleLogout = () => {
+        logout();
+        navigate("/login");
+    };
 
     useEffect(() => {
         let isActive = true;
@@ -120,9 +127,19 @@ function Contacts() {
                     <p>Manage your contacts in one place.</p>
                 </div>
 
-                <button onClick={() => navigate("/contacts/new")}>
-                    Add Contact
-                </button>
+                <div className="header-actions">
+                    <button onClick={() => navigate("/profile")}>
+                        Profile
+                    </button>
+
+                    <button onClick={handleLogout}>
+                        Logout
+                    </button>
+
+                    <button onClick={() => navigate("/contacts/new")}>
+                        Add Contact
+                    </button>
+                </div>
             </div>
 
             <form onSubmit={handleSearch} className="search-form">
