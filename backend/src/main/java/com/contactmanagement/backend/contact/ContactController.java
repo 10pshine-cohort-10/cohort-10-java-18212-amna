@@ -13,6 +13,8 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/contacts")
 public class ContactController {
 
+    private static final int MAX_PAGE_SIZE = 100;
+
     private final ContactService contactService;
 
     public ContactController(ContactService contactService) {
@@ -36,6 +38,8 @@ public class ContactController {
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size) {
 
+        validatePagination(page, size);
+
         Pageable pageable = PageRequest.of(page, size);
 
         Page<Contact> contacts = contactService.getAllContacts(
@@ -50,6 +54,8 @@ public class ContactController {
             @RequestParam String keyword,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size) {
+
+        validatePagination(page, size);
 
         Pageable pageable = PageRequest.of(page, size);
 
@@ -90,5 +96,17 @@ public class ContactController {
         contactService.deleteContact(authentication.getName(), id);
 
         return ResponseEntity.noContent().build();
+    }
+
+    private void validatePagination(int page, int size) {
+        if (page < 0) {
+            throw new InvalidPaginationException(
+                    "Page number cannot be negative");
+        }
+
+        if (size < 1 || size > MAX_PAGE_SIZE) {
+            throw new InvalidPaginationException(
+                    "Page size must be between 1 and " + MAX_PAGE_SIZE);
+        }
     }
 }
