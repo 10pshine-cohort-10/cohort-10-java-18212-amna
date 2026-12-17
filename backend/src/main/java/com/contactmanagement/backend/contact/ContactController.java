@@ -44,6 +44,21 @@ public class ContactController {
         return ResponseEntity.ok(contacts);
     }
 
+    @GetMapping("/search")
+    public ResponseEntity<Page<Contact>> searchContacts(
+            Authentication authentication,
+            @RequestParam String keyword,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size) {
+
+        Pageable pageable = PageRequest.of(page, size);
+
+        Page<Contact> contacts = contactService.searchContacts(
+                authentication.getName(), keyword, pageable);
+
+        return ResponseEntity.ok(contacts);
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<Contact> getContactById(
             Authentication authentication,

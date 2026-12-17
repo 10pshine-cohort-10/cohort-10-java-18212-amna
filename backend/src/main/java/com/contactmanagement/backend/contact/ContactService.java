@@ -24,17 +24,37 @@ public class ContactService {
 
     public Contact createContact(String identifier, Contact contact) {
         User user = findUser(identifier);
-
         contact.setUser(user);
-
         return contactRepository.save(contact);
     }
 
     @Transactional(readOnly = true)
     public Page<Contact> getAllContacts(String identifier, Pageable pageable) {
         User user = findUser(identifier);
-
         return contactRepository.findAllByUser(user, pageable);
+    }
+
+    @Transactional(readOnly = true)
+    public Page<Contact> searchContacts(
+            String identifier,
+            String keyword,
+            Pageable pageable) {
+
+        User user = findUser(identifier);
+        String searchKeyword = keyword.trim();
+
+        if (searchKeyword.isEmpty()) {
+            return contactRepository.findAllByUser(user, pageable);
+        }
+
+        return contactRepository
+                .findByUserAndFirstNameContainingIgnoreCaseOrUserAndLastNameContainingIgnoreCaseOrUserAndEmailContainingIgnoreCaseOrUserAndPhoneContaining(
+                        user, searchKeyword,
+                        user, searchKeyword,
+                        user, searchKeyword,
+                        user, searchKeyword,
+                        pageable
+                );
     }
 
     @Transactional(readOnly = true)
@@ -66,7 +86,6 @@ public class ContactService {
 
     public void deleteContact(String identifier, Long contactId) {
         Contact contact = getContactById(identifier, contactId);
-
         contactRepository.delete(contact);
     }
 

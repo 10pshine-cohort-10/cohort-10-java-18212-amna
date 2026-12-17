@@ -17,4 +17,12 @@ public interface ContactRepository extends JpaRepository<Contact, Long> {
     boolean existsByEmailAndUser(String email, User user);
 
     boolean existsByPhoneAndUser(String phone, User user);
+
+    Page<Contact> findByUserAndFirstNameContainingIgnoreCaseOrUserAndLastNameContainingIgnoreCaseOrUserAndEmailContainingIgnoreCaseOrUserAndPhoneContaining(
+            User user1, String firstName,
+            User user2, String lastName,
+            User user3, String email,
+            User user4, String phone,
+            Pageable pageable
+    );
 }
