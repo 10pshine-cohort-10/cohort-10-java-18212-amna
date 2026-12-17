@@ -1,6 +1,6 @@
 
 package com.contactmanagement.backend.contact;
-
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.contactmanagement.backend.user.User;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
@@ -13,6 +13,7 @@ public class Contact {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private Long id;
 
     @Column(nullable = false, length = 100)
