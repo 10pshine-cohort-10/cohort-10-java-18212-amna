@@ -1,10 +1,13 @@
 
+
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { useAuth } from "../context/useAuth";
 import Register from "../pages/Register";
 import Login from "../pages/Login";
 import Profile from "../pages/Profile";
 import ChangePassword from "../pages/ChangePassword";
+import Contacts from "../pages/Contacts";
+import ContactForm from "../pages/ContactForm";
 import ProtectedRoute from "./ProtectedRoute";
 
 function AppRoutes() {
@@ -17,7 +20,7 @@ function AppRoutes() {
                     path="/"
                     element={
                         <Navigate
-                            to={user ? "/profile" : "/login"}
+                            to={user ? "/contacts" : "/login"}
                             replace
                         />
                     }
@@ -45,10 +48,37 @@ function AppRoutes() {
                 />
 
                 <Route
+                    path="/contacts"
+                    element={
+                        <ProtectedRoute>
+                            <Contacts />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="/contacts/new"
+                    element={
+                        <ProtectedRoute>
+                            <ContactForm />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="/contacts/:id/edit"
+                    element={
+                        <ProtectedRoute>
+                            <ContactForm />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
                     path="*"
                     element={
                         <Navigate
-                            to={user ? "/profile" : "/login"}
+                            to={user ? "/contacts" : "/login"}
                             replace
                         />
                     }

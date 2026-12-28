@@ -26,7 +26,7 @@ function Login() {
 
         try {
             await login(formData);
-            navigate("/profile");
+navigate("/contacts");
         } catch (err) {
             setError(err.response?.data?.message || "Invalid login details.");
         }
